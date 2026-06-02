@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil de Mascota | Fundación Peludas Narices</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    /* Estilos base para la estructura de la página */
+    .breadcrumb-bar { 
+      background: #fdfbf7; 
+      padding: 1rem 6%; 
+      font-size: 0.9rem; 
+      color: #666; 
+      border-bottom: 1px solid #eee; 
+    }
+    .breadcrumb-bar a { color: #5c1d24; text-decoration: none; font-weight: bold; }
+
+    /* Contenedor principal de dos columnas idéntico al Word */
+    .detail-container { 
+      display: flex;
+      gap: 3rem; 
+      padding: 4rem 6%; 
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    /* Columna de la izquierda: Foto fija y limpia */
+    .detail-media {
+      flex: 0 0 350px; /* Ancho fijo de 350px para que no se encoja */
+    }
+    .detail-media img { 
+      width: 100%; 
+      height: 350px; /* Cuadrada y perfecta */
+      object-fit: cover; 
+      border-radius: 4px;
+      display: block;
+    }
+
+    /* Columna de la derecha: Información */
+    .detail-info { 
+      flex: 1; 
+    }
+
+    /* Etiquetas de Estado impecables basadas en tu regla */
+    .estado-mascota {
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .estado-verde { color: #2e7d32; } /* Verde para Disponible */
+    .estado-rojo { color: #c62828; }  /* Rojo para No Disponible o Adoptado */
+
+    .detail-info h1 { 
+      color: #5c1d24; 
+      font-size: 2.8rem; 
+      margin: 0 0 0.2rem 0; 
+    }
+    .detail-info .ingreso { 
+      font-size: 0.9rem; 
+      color: #888; 
+      margin-bottom: 1.5rem; 
+    }
+
+    /* Etiquetas de características */
+    .detail-tags { 
+      display: flex; 
+      gap: 0.5rem; 
+      flex-wrap: wrap; 
+      margin-bottom: 2rem; 
+    }
+    .detail-tags span { 
+      background: #f3ebd9; 
+      color: #5c1d24; 
+      padding: 0.4rem 1rem; 
+      border-radius: 50px; 
+      font-size: 0.85rem; 
+      font-weight: 600; 
+    }
+
+    /* Bloques de Texto de Historia y Salud */
+    .detail-block { 
+      margin-bottom: 2rem; 
+      background: #fff;
+      border: 1px solid #eddcc4;
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .detail-block h4 { 
+      color: #5c1d24; 
+      font-size: 1.1rem; 
+      margin: 0 0 0.8rem 0; 
+      text-transform: uppercase; 
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #eddcc4;
+      padding-bottom: 0.4rem;
+    }
+    .detail-block p { 
+      color: #333; 
+      font-size: 0.95rem; 
+      line-height: 1.6; 
+      margin: 0;
+    }
+
+    /* Botones inferiores de acción */
+    .detail-buttons { 
+      display: flex; 
+      flex-direction: column;
+      gap: 0.8rem; 
+      max-width: 300px;
+      margin-top: 2rem;
+    }
+
+    /* Responsive para pantallas pequeñas */
+    @media (max-width: 800px) {
+      .detail-container { flex-direction: column; align-items: center; }
+      .detail-media { flex: 0 0 100%; width: 100%; max-width: 400px; }
+      .detail-buttons { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="Imagenespeludasnarices/Peludasnarices.png" alt="Logo Fundación Peludas Narices">
+      <span class="brand-name">Peludas <span>Narices</span></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <label for="nav-toggle" class="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Nosotros</a></li>
+      <li><a href="gallery.html">Galería</a></li>
+      <li><a href="adopt.html" class="active">Adoptar</a></li>
+      <li><a href="contact.html" class="btn-nav">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <a href="index.html">Inicio</a> / <a href="adopt.html">Adoptar</a> / <strong id="bread-name">Mascota</strong>
+    </div>
+  </div>
+
+  <main class="container detail-container">
+    
+    <div class="detail-media">
+      <img id="pet-img" src="" alt="Mascota">
+    </div>
+
+    <div class="detail-info">
+      <span id="pet-status" class="estado-mascota">Cargando estado...</span>
+      
+      <h1 id="pet-name">Nombre</h1>
+      <p class="ingreso" id="pet-ingreso">Ingreso: ...</p>
+
+      <div class="detail-tags" id="pet-tags"></div>
+
+      <div class="detail-block">
+        <h4>Su historia</h4>
+        <p id="pet-history">Cargando...</p>
+      </div>
+
+      <div class="detail-block">
+        <h4>Comportamiento y Salud</h4>
+        <p id="pet-behavior">Cargando...</p>
+      </div>
+
+      <div class="detail-buttons">
+        <a href="contact.html" class="btn btn-primary" style="text-align: center;">Solicitar adopción</a>
+        <a href="adopt.html" class="btn btn-outline" style="text-align: center;">Volver al catálogo</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const petsData = {
+      luna: {
+        name: "Luna", img: "perro1.jpeg", status: "Disponible", isAvailable: true,
+        ingreso: "Mayo 2026", tags: ["Hembra", "2 años", "Mediana", "Mestiza"],
+        history: "Luna fue rescatada de un parque municipal donde buscaba alimento. Es sumamente cariñosa y agradecida.",
+        behavior: "Muy dócil, convive excelente con niños y otros perros. Nivel de energía moderado."
+      },
+      max: {
+        name: "Max", img: "perro2.jpeg", status: "Disponible", isAvailable: true,
+        ingreso: "Abril 2026", tags: ["Macho", "3 años", "Grande", "Mestizo"],
+        history: "Max fue hallado protegiéndose de la lluvia en una avenida comercial. Es leal y obediente.",
+        behavior: "Muy juguetón, requiere caminatas diarias y espacio amplio para correr."
+      },
+      rocky: {
+        name: "Rocky", img: "perro3.jpeg", status: "No disponible (Adoptado)", isAvailable: false,
+        ingreso: "Marzo 2026", tags: ["Macho", "4 años", "Grande", "Mestizo"],
+        history: "Rocky pasó meses esperando pero hoy en día vive felizmente con una gran familia.",
+        behavior: "Tranquilo, gran guardián y amante de las siestas al sol."
+      },
+      mia: {
+        name: "Mia", img: "gato1.jpeg", status: "Disponible", isAvailable: true,
+        ingreso: "Mayo 2026", tags: ["Hembra", "1 año", "Pequeña", "Doméstica"],
+        history: "Mia fue rescatada de un tejado siendo muy pequeña. Ha crecido rodeada de mimos.",
+        behavior: "Silenciosa, sumamente cariñosa y amante de los rascadores."
+      },
+      lucy: {
+        name: "Lucy", img: "gato3.jpeg", status: "Disponible", isAvailable: true,
+        ingreso: "Febrero 2026", tags: ["Hembra", "2 años", "Pequeña", "Doméstica"],
+        history: "Rescatada junto a sus cachorritos. Ellos ya se adoptaron y ahora ella busca su propia oportunidad.",
+        behavior: "Un poco tímida las primeras horas, pero se convierte en una máquina de ronronear."
+      },
+      bruno: {
+        name: "Bruno", img: "perro4.jpg", status: "Disponible", isAvailable: true,
+        ingreso: "Junio 2026", tags: ["Macho", "2 años", "Mediano", "Mestizo"],
+        history: "Llegó recientemente tras un aviso comunitario. Se encuentra sano y lleno de vitalidad.",
+        behavior: "Muy sociable, le encanta aprender trucos nuevos y jugar con pelotas."
+      },
+      thor: {
+        name: "Thor", img: "perromirandoelpaisaje.jpg", status: "Disponible", isAvailable: true,
+        ingreso: "Enero 2026", tags: ["Macho", "5 años", "Grande", "Pastor Alemán"],
+        history: "Thor es un perro majestuoso que ama contemplar la naturaleza. Fue rescatado en zonas rurales.",
+        behavior: "Equilibrado, inteligente, excelente compañero para caminatas largas."
+      }
+    };
+
+    // Capturar mascota desde la URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const idParam = urlParams.get('id') || 'luna';
+    const pet = petsData[idParam.toLowerCase()];
+
+    if (pet) {
+      // Asignar textos
+      document.title = `${pet.name} | Perfil`;
+      document.getElementById('bread-name').textContent = pet.name;
+      document.getElementById('pet-name').textContent = pet.name;
+      document.getElementById('pet-ingreso').textContent = `Ingreso: ${pet.ingreso}`;
+      document.getElementById('pet-history').textContent = pet.history;
+      document.getElementById('pet-behavior').textContent = pet.behavior;
+      
+      // Asignar imagen sin deformar
+      document.getElementById('pet-img').src = `Imagenespeludasnarices/${pet.img}`;
+      document.getElementById('pet-img').alt = pet.name;
+
+      // Control de color de Disponibilidad (Verde si está libre, Rojo si no)
+      const statusElement = document.getElementById('pet-status');
+      statusElement.textContent = pet.status;
+      if (pet.isAvailable) {
+        statusElement.className = "estado-mascota estado-verde";
+      } else {
+        statusElement.className = "estado-mascota estado-rojo";
+      }
+
+      // Renderizar etiquetas de características
+      const tagsContainer = document.getElementById('pet-tags');
+      pet.tags.forEach(t => {
+        const span = document.createElement('span');
+        span.textContent = t;
+        tagsContainer.appendChild(span);
+      });
+    }
+  </script>
+</body>
+</html>

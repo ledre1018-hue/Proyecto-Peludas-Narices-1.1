@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoptar | Fundación Peludas Narices</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="Imagenespeludasnarices/Peludasnarices.png" alt="Logo Fundación Peludas Narices">
+      <span class="brand-name">Peludas <span>Narices</span></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <label for="nav-toggle" class="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Nosotros</a></li>
+      <li><a href="gallery.html">Galería</a></li>
+      <li><a href="adopt.html" class="active">Adoptar</a></li>
+      <li><a href="contact.html" class="btn-nav">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero" style="background: linear-gradient(135deg, var(--vino-d), var(--vino)); padding: 4rem 6%; color: var(--white); text-align: center;">
+    <div class="container">
+      <p class="breadcrumb" style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 0.5rem;"><a href="index.html" style="color: var(--gold-l);">Inicio</a> / Adoptar</p>
+      <h1>Adopta un <em>Animal</em></h1>
+      <p>Cada uno de estos animales espera una familia que los llame suyos</p>
+    </div>
+  </div>
+
+  <section id="catalogo" style="padding: 4rem 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Catálogo</span>
+        <h2>Animales disponibles</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="animals-grid">
+
+        <div class="animal-card">
+          <img src="Imagenespeludasnarices/perro1.jpeg" alt="Luna">
+          <span class="animal-status status-available">Disponible</span>
+          <div class="animal-card-body" style="padding: 1.5rem;">
+            <h3>Luna</h3>
+            <p style="font-size: 0.85rem; color: var(--light-text); margin-bottom: 1rem;">Hembra · 2 años · Mediana</p>
+            <a href="animaldetail.html?id=luna" class="btn btn-primary">Ver perfil</a>
+          </div>
+        </div>
+
+        <div class="animal-card">
+          <img src="Imagenespeludasnarices/perro2.jpeg" alt="Max">
+          <span class="animal-status status-available">Disponible</span>
+          <div class="animal-card-body" style="padding: 1.5rem;">
+            <h3>Max</h3>
+            <p style="font-size: 0.85rem; color: var(--light-text); margin-bottom: 1rem;">Macho · 3 años · Grande</p>
+            <a href="animaldetail.html?id=max" class="btn btn-primary">Ver perfil</a>
+          </div>
+        </div>
+
+        <div class="animal-card">
+          <img src="Imagenespeludasnarices/perro3.jpeg" alt="Rocky">
+          <span class="animal-status status-adopted">Adoptado</span>
+          <div class="animal-card-body" style="padding: 1.5rem;">
+            <h3>Rocky</h3>
+            <p style="font-size: 0.85rem; color: var(--light-text); margin-bottom: 1rem;">Macho · 4 años · Grande</p>
+            <a href="animaldetail.html?id=rocky" class="btn btn-outline">Ver perfil</a>
+          </div>
+        </div>
+
+        <div class="animal-card">
+          <img src="Imagenespeludasnarices/gato1.jpeg" alt="Mia">
+          <span class="animal-status status-available">Disponible</span>
+          <div class="animal-card-body" style="padding: 1.5rem;">
+            <h3>Mia</h3>
+            <p style="font-size: 0.85rem; color: var(--light-text); margin-bottom: 1rem;">Hembra · 1 año · Pequeña</p>
+            <a href="animaldetail.html?id=mia" class="btn btn-primary">Ver perfil</a>
+          </div>
+        </div>
+
+        <div class="animal-card">
+          <img src="Imagenespeludasnarices/gato3.jpeg" alt="Lucy">
+          <span class="animal-status status-available">Disponible</span>
+          <div class="animal-card-body" style="padding: 1.5rem;">
+            <h3>Lucy</h3>
+            <p style="font-size: 0.85rem; color: var(--light-text); margin-bottom: 1rem;">Hembra · 2 años · Pequeña</p>
+            <a href="animaldetail.html?id=lucy" class="btn btn-primary">Ver perfil</a>
+          </div>
+        </div>
+
+        <div class="animal-card">
+          <img src="Imagenespeludasnarices/perro4.jpg" alt="Bruno">
+          <span class="animal-status status-available">Disponible</span>
+          <div class="animal-card-body" style="padding: 1.5rem;">
+            <h3>Bruno</h3>
+            <p style="font-size: 0.85rem; color: var(--light-text); margin-bottom: 1rem;">Macho · 2 años · Mediano</p>
+            <a href="animaldetail.html?id=bruno" class="btn btn-primary">Ver perfil</a>
+          </div>
+        </div>
+
+        <div class="animal-card">
+          <img src="Imagenespeludasnarices/perromirandoelpaisaje.jpg" alt="Thor">
+          <span class="animal-status status-available">Disponible</span>
+          <div class="animal-card-body" style="padding: 1.5rem;">
+            <h3>Thor</h3>
+            <p style="font-size: 0.85rem; color: var(--light-text); margin-bottom: 1rem;">Macho · 5 años · Grande</p>
+            <a href="animaldetail.html?id=thor" class="btn btn-primary">Ver perfil</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="Imagenespeludasnarices/Peludasnarices.png" alt="Logo">
+          <h3>Peludas <span>Narices</span></h3>
+        </div>
+        <p>Fundación dedicada al rescate, cuidado y adopción responsable de animales.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
